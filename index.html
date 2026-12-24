@@ -763,6 +763,18 @@ const SYSTEMS = [
     ]
   },
   {
+    id: 'granite',
+    name: ['إيبوكسي جرانيت (داخلي)', 'Epoxy Granite (Interior)'],
+    desc: ['أرضية إيبوكسي متصلة بمظهر الجرانيت للاستخدام الداخلي: طبقة أساس SF 101 + طبقة إيبوكسي جرانيت. الكمية تُحسب حسب سماكة الطبقة.',
+           'Seamless granite-look epoxy floor for interior use: SF 101 primer + Epoxy Granite layer. Quantity is based on the layer thickness.'],
+    adjustable: { label:['سماكة طبقة الجرانيت (مم)', 'Granite layer thickness (mm)'], min:1, max:3, default:1.5, step:0.5, unit:MM },
+    stdColor: null, putty: true,
+    components: [
+      SF101,
+      { name:['إيبوكسي جرانيت', 'Epoxy Granite'], code:'GRP302', unit:'KG', packSize:18, price:sar(700), baseRatePerM2:2.25, per:['1.5 كجم/م² لكل 1 مم', '1.5 kg/m² per 1 mm'], scales:true }
+    ]
+  },
+  {
     id: 'pu',
     name: ['دهان البولي يوريثان PU (داخلي / خارجي)', 'PU Coating (Interior / Exterior)'],
     desc: ['نظام طلاء بولي يوريثان للأرضيات (داخلي أو خارجي): طبقة أساس + طبقة نهائية قابلة لتعدد الطبقات.',
@@ -1052,7 +1064,7 @@ const ALIASES = {
   sb10:'sb110', sb:'sb110', sf:'sf120', hb:'hb300', puflex:'puflex200', flex200:'puflex200',
   sl:'sl90', selflevel:'sl90', sf125:'resinfloor', resin:'resinfloor', polyurethane:'pu',
   tank:'wt', watertank:'wt', t140:'coaltar', microtopping:'epocem', stone:'stonecarpet',
-  tz150:'terrazzo', sandy:'sandypool', sr50:'stickyrock', sandyseal:'sandypoolseal',
+  tz150:'terrazzo', epoxygranite:'granite', sandy:'sandypool', sr50:'stickyrock', sandyseal:'sandypoolseal',
   epocemsealpool:'sealpool', epocemsealcoat:'sealcoat', skim:'skimcoat', skimcoat70:'skimcoat', znp:'znp130', zinc:'znp130', marking:'roadmarking', mortar:'m150', grout:'epoxygrout', stain:'pustain', lacquer:'pulacquer', epocemtz:'epocemterrazzo', cementterrazzo:'epocemterrazzo'
 };
 
