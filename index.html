@@ -641,7 +641,7 @@ const UI = {
 };
 
 // ---------- DATA ----------
-// Consumption rates: Graffiti consumption sheet. Prices: Graffiti Resin price list ("سعر العميل", SAR per pack,
+// Consumption rates: the product data sheets (TDS, 2026-12), top of the range; what a TDS does not give comes from the Graffiti consumption sheet. Prices: Graffiti Resin price list ("سعر العميل", SAR per pack,
 // excl. VAT), checked 2026-10-18 against the Projects KB article "قاعدة بيانات أسعار العبوات الرسمية" (Aug list). sar(x) stores them in USD because the page keeps USD internally.
 const sar = v => v / 3.75;
 // Text fields are [Arabic, English].
@@ -663,23 +663,23 @@ const COATS = ['طبقة', 'coats'];
 const MM = ['مم', 'mm'];
 const THINNER = { name:['تينر إيبوكسي S500 (مخفف)', 'Epoxy Thinner S500'], code:'GRP100', unit:'L', packSize:18, price:sar(170), baseRatePerM2:0.075, scales:true };
 const THINNER_NOTE = ['يمكن إضافة مخفف (تينر) عند الحاجة، والتنر يزيد معدل الفرد.', 'A thinner can be added if needed; it increases the spread rate (coverage).'];
-const SF101 = { name:['أساس إيبوكسي خالي من المذيبات SF 101 (طبقة الأساس)', 'Epoxy Primer SF 101 (primer coat)'], code:'GRP112', spCode:'GRP191', unit:'KG', packSize:18, price:sar(360), sp:sar(405), baseRatePerM2:0.35, range:[0.25, 0.35], per:['لطبقة سمكها 150 ميكرون', 'for a 150 micron layer'], scales:false };
-const SB102 = { name:['أساس إيبوكسي SB 102 (طبقة الأساس)', 'Epoxy Primer SB 102 (primer coat)'], code:'GRP096', spCode:'GRP134', unit:'KG', packSize:18, price:sar(312), sp:sar(360), baseRatePerM2:0.25, scales:false };
-const SKIM70 = mm => ({ name:['سكيم كوت إيبوكسي 70 (معالجة السطح)', 'Epoxy Skim Coat 70 (surface treatment)'], code:'GRP182', unit:'KG', packSize:24, price:sar(480), baseRatePerM2:1.5*mm, scales:false });
+const SF101 = { name:['أساس إيبوكسي خالي من المذيبات SF 101 (طبقة الأساس)', 'Epoxy Primer SF 101 (primer coat)'], code:'GRP112', spCode:'GRP191', unit:'KG', packSize:18, price:sar(360), sp:sar(405), baseRatePerM2:0.3, per:['لطبقة سمكها 250 ميكرون', 'for a 250 micron layer'], scales:false };
+const SB102 = { name:['أساس إيبوكسي SB 102 (طبقة الأساس)', 'Epoxy Primer SB 102 (primer coat)'], code:'GRP096', spCode:'GRP134', unit:'KG', packSize:18, price:sar(312), sp:sar(360), baseRatePerM2:0.2, range:[0.15, 0.2], per:['لطبقة سمكها 100 ميكرون', 'for a 100 micron layer'], scales:false };
+const SKIM70 = mm => ({ name:['سكيم كوت إيبوكسي 70 (معالجة السطح)', 'Epoxy Skim Coat 70 (surface treatment)'], code:'GRP182', unit:'KG', packSize:24, price:sar(480), baseRatePerM2:2*mm, per:['2 كجم/م² لكل 1 مم', '2 kg/m² per 1 mm'], scales:false });
 const MT104 = { name:['أساس إيبوكسي MT 104 (طبقة الأساس)', 'Epoxy Primer MT 104 (primer coat)'], code:'GRP184', unit:'KG', packSize:15, price:sar(360), baseRatePerM2:0.2, range:[0.15, 0.2],
   per:['لطبقة سمكها 80 ميكرون', 'for an 80 micron layer'], note:['أساس MT 104 طبقة واحدة، وبحد أقصى طبقتين.', 'MT 104 primer: one coat, two at most.'], scales:false };
 
 // Sandy pool layers (engineer 2026-10: the primer is the clear PU primer, GRP176)
 const SANDY = [
   { name:['أساس البولي يوريثان شفاف', 'PU Primer - Clear'], code:'GRP176', unit:'KG', packSize:15, price:sar(960), baseRatePerM2:0.25, scales:false },
-  { name:['معجون PU', 'PU Putty'], code:'GRP231', unit:'KG', packSize:13, price:sar(400), baseRatePerM2:1, scales:false },
-  { name:['البولي يوريثان بوند ستون', 'PU Bond Stone'], code:'GRP180', unit:'KG', packSize:15, price:sar(1200), baseRatePerM2:1.6, scales:false },
+  { name:['معجون PU', 'PU Putty'], code:'GRP231', unit:'KG', packSize:13, price:sar(400), baseRatePerM2:2, per:['بسماكة 2 مم', 'at 2 mm'], scales:false },
+  { name:['البولي يوريثان بوند ستون', 'PU Bond Stone'], code:'GRP180', unit:'KG', packSize:15, price:sar(1200), baseRatePerM2:1.2, per:['15% من وزن السيليكا', '15% of the silica weight'], scales:false },
   { name:['سيليكا', 'Silica'], unit:'KG', packSize:25, price:null, baseRatePerM2:8, scales:false },
-  { name:['طبقة حماية البولي يوريثان شفاف', 'PU Top Coat Clear'], code:'GRP067', unit:'KG', packSize:18, price:sar(1200), baseRatePerM2:0.15, scales:false }
+  { name:['طبقة حماية البولي يوريثان شفاف', 'PU Top Coat Clear'], code:'GRP067', unit:'KG', packSize:18, price:sar(1200), baseRatePerM2:0.5, per:['طبقتان، 0.25 كجم/م² لكل طبقة', 'two coats, 0.25 kg/m² per coat'], scales:false }
 ];
-// Epo Cem waterproofing: 1.5 kg/m² per 1 mm (engineer 2026-10)
-const SEALPOOL = mm => ({ name:['عزل مسابح إيبو سيم سيل بول', 'GR-Epo-Cem Sealpool'], code:'GRP251', unit:'KG', packSize:60, price:sar(1200), baseRatePerM2:1.5*mm, scales:true });
-const SEALCOAT = mm => ({ name:['عزل إيبو سيم سيل كوت', 'GR-Epo-Cem Sealcoat'], code:'GRP270', unit:'KG', packSize:60, price:sar(1000), baseRatePerM2:1.5*mm, scales:true });
+// Epo Cem waterproofing: 1.6-1.8 kg/m² per 1 mm (TDS)
+const SEALPOOL = mm => ({ name:['عزل مسابح إيبو سيم سيل بول', 'GR-Epo-Cem Sealpool'], code:'GRP251', unit:'KG', packSize:60, price:sar(1200), baseRatePerM2:1.8*mm, range:[1.6*mm, 1.8*mm], per:['1.6 – 1.8 كجم/م² لكل 1 مم', '1.6 – 1.8 kg/m² per 1 mm'], scales:true });
+const SEALCOAT = mm => ({ name:['عزل إيبو سيم سيل كوت', 'GR-Epo-Cem Sealcoat'], code:'GRP270', unit:'KG', packSize:60, price:sar(1000), baseRatePerM2:1.8*mm, range:[1.6*mm, 1.8*mm], per:['1.6 – 1.8 كجم/م² لكل 1 مم', '1.6 – 1.8 kg/m² per 1 mm'], scales:true });
 
 const SYSTEMS = [
   {
@@ -704,10 +704,7 @@ const SYSTEMS = [
     stdColor: GREY, putty: true,
     components: [
       SF101,
-      { name:['إيبوكسي أرضيات SF 120 (الطبقة النهائية)', 'Epoxy Coating SF 120 (top coat)'], code:'GRP116', spCode:'GRP197', unit:'KG', packSize:21, price:sar(455), sp:sar(500), baseRatePerM2:0.5, per:['0.25 كجم/م² لكل طبقة', '0.25 kg/m² per coat'], scales:true }
-    ],
-    notes: [
-      THINNER_NOTE
+      { name:['إيبوكسي أرضيات SF 120 (الطبقة النهائية)', 'Epoxy Coating SF 120 (top coat)'], code:'GRP116', spCode:'GRP197', unit:'KG', packSize:21, price:sar(455), sp:sar(500), baseRatePerM2:0.5, per:['0.25 كجم/م² لكل طبقة بسماكة 100 ميكرون', '0.25 kg/m² per 100 micron coat'], scales:true }
     ]
   },
   {
@@ -719,7 +716,7 @@ const SYSTEMS = [
     stdColor: GREY, putty: true,
     components: [
       SF101,
-      { name:['إيبوكسي أرضيات HB - 300 (الطبقة النهائية)', 'Epoxy HB-300 (top coat)'], code:'GRP205', unit:'KG', packSize:24, price:sar(470), tint:true, baseRatePerM2:0.5, per:['لطبقتين بسمك 200 ميكرون', 'for two coats, 200 microns'], scales:true }
+      { name:['إيبوكسي أرضيات HB - 300 (الطبقة النهائية)', 'Epoxy HB-300 (top coat)'], code:'GRP205', unit:'KG', packSize:24, price:sar(470), tint:true, baseRatePerM2:0.5, per:['0.25 كجم/م² لكل طبقة بسماكة 180 ميكرون', '0.25 kg/m² per 180 micron coat'], scales:true }
     ],
     notes: [THINNER_NOTE]
   },
@@ -732,7 +729,7 @@ const SYSTEMS = [
     stdColor: GREY, putty: true,
     components: [
       SF101,
-      { name:['بي يو فليكس 200 (الطبقة النهائية)', 'PU-Flex 200 (top coat)'], code:'GRP084', spCode:'GRP084', unit:'KG', packSize:18, price:sar(480), sp:sar(480), baseRatePerM2:0.6, range:[0.5, 0.6], per:['بسماكة 200 ميكرون', 'at 200 microns'], scales:true }
+      { name:['بي يو فليكس 200 (الطبقة النهائية)', 'PU-Flex 200 (top coat)'], code:'GRP084', spCode:'GRP084', unit:'KG', packSize:18, price:sar(480), sp:sar(480), baseRatePerM2:0.6, range:[0.5, 0.6], scales:true }
     ],
     notes: [THINNER_NOTE]
   },
@@ -741,11 +738,11 @@ const SYSTEMS = [
     name: ['إيبوكسي سيلف ليفل 90 SL (داخلي)', 'Epoxy Self Leveling SL 90 (Interior)'],
     desc: ['أرضية إيبوكسي ذاتية التسوية (سيلف ليفل) للاستخدام الداخلي: طبقة أساس + طبقة سيلف ليفل.',
            'Self-leveling epoxy floor for interior use: primer coat + self-leveling layer.'],
-    adjustable: { label:['سماكة طبقة السيلف ليفل SL 90 (مم)', 'SL 90 layer thickness (mm)'], min:1, max:3, default:2, step:0.5, unit:MM },
+    adjustable: { label:['سماكة طبقة السيلف ليفل SL 90 (مم)', 'SL 90 layer thickness (mm)'], min:1, max:2.5, default:2, step:0.5, unit:MM },
     stdColor: GREY, putty: true,
     components: [
-      SF101,
-      { name:['إيبوكسي سيلف ليفل 90 SL', 'Epoxy Self Leveling SL 90'], code:'GRP085', spCode:'GRP200', unit:'KG', packSize:18, price:sar(470), sp:sar(520), baseRatePerM2:4, range:[3, 4], per:['1.5 – 2 كجم/م² لكل 1 مم', '1.5 – 2 kg/m² per 1 mm'], note:['يمكن إضافة GR-Filler إلى السيلف ليفل SL 90 عند الحاجة لزيادة السماكة.', 'GR-Filler can be added to SL 90 when needed to build up thickness.'], scales:true }
+      MT104,
+      { name:['إيبوكسي سيلف ليفل 90 SL', 'Epoxy Self Leveling SL 90'], code:'GRP085', spCode:'GRP200', unit:'KG', packSize:18, price:sar(470), sp:sar(520), baseRatePerM2:3, range:[2.6, 3], per:['1.3 – 1.5 كجم/م² لكل 1 مم', '1.3 – 1.5 kg/m² per 1 mm'], note:['يمكن إضافة GR-Filler إلى السيلف ليفل SL 90 عند الحاجة لزيادة السماكة.', 'GR-Filler can be added to SL 90 when needed to build up thickness.'], scales:true }
     ]
   },
   {
@@ -757,8 +754,8 @@ const SYSTEMS = [
     stdColor: null, putty: false,
     components: [
       SF101,
-      { name:['إيبوكسي سيلف ليفل 90 SL', 'Epoxy Self Leveling SL 90'], code:'GRP085', unit:'KG', packSize:18, price:sar(470), baseRatePerM2:2, range:[1.5, 2], per:['بسماكة 1 مم', 'at 1 mm'], note:['يمكن إضافة GR-Filler إلى السيلف ليفل SL 90 عند الحاجة لزيادة السماكة.', 'GR-Filler can be added to SL 90 when needed to build up thickness.'], scales:false },
-      { name:['ريزن أرضيات SF 125', 'GR Resin Floor - SF125'], code:'GRP160', unit:'KG', packSize:15, price:sar(1125), baseRatePerM2:2, range:[1.5, 2], per:['بسماكة 2 مم', 'at 2 mm'], scales:false },
+      { name:['إيبوكسي سيلف ليفل 90 SL', 'Epoxy Self Leveling SL 90'], code:'GRP085', unit:'KG', packSize:18, price:sar(470), baseRatePerM2:1.5, range:[1.3, 1.5], per:['بسماكة 1 مم', 'at 1 mm'], note:['يمكن إضافة GR-Filler إلى السيلف ليفل SL 90 عند الحاجة لزيادة السماكة.', 'GR-Filler can be added to SL 90 when needed to build up thickness.'], scales:false },
+      { name:['ريزن أرضيات SF 125', 'GR Resin Floor - SF125'], code:'GRP160', unit:'KG', packSize:15, price:sar(1125), baseRatePerM2:3, per:['بسماكة 2 مم، 1.5 كجم/م² لكل 1 مم', 'at 2 mm, 1.5 kg/m² per 1 mm'], scales:false },
       { name:['ألوان مشاريع', 'Project Colours (pigment)'], unit:'KG', packSize:1, price:sar(200), baseRatePerM2:0.08, scales:false }
     ]
   },
@@ -797,7 +794,7 @@ const SYSTEMS = [
     components: [
       MT104,
       SKIM70(1),
-      { name:['إيبوكسي دهان خزانات W.T (الطبقة النهائية)', 'Epoxy Tank Coating W.T (top coat)'], code:'GRP141', unit:'KG', packSize:25, price:sar(500), tint:true, baseRatePerM2:0.5, per:['لطبقتين بسمك 200 ميكرون', 'for two coats, 200 microns'], scales:true }
+      { name:['إيبوكسي دهان خزانات W.T (الطبقة النهائية)', 'Epoxy Tank Coating W.T (top coat)'], code:'GRP141', unit:'KG', packSize:25, price:sar(500), tint:true, baseRatePerM2:0.386, per:['لطبقتين بسماكة إجمالية 300 ميكرون (3.5 م² لكل لتر)', 'for two coats, 300 microns in total (3.5 m² per litre)'], scales:true }
     ]
   },
   {
@@ -809,7 +806,7 @@ const SYSTEMS = [
     stdColor: GREY, putty: true,
     components: [
       SB102,
-      { name:['إيبوكسي كول تار T140 (الطبقة النهائية)', 'Epoxy Coal Tar T140 (top coat)'], code:'GRP101', unit:'KG', packSize:24, price:sar(420), tint:true, baseRatePerM2:0.5, range:[0.4, 0.5], per:['لطبقتين بسماكة 150 – 200 ميكرون', 'for two coats, 150 – 200 microns'], scales:true },
+      { name:['إيبوكسي كول تار T140 (الطبقة النهائية)', 'Epoxy Coal Tar T140 (top coat)'], code:'GRP101', unit:'KG', packSize:24, price:sar(420), tint:true, baseRatePerM2:0.67, per:['335 جم/م² لكل طبقة بسماكة 100 ميكرون', '335 g/m² per 100 micron coat'], scales:true },
       THINNER
     ]
   },
@@ -823,7 +820,7 @@ const SYSTEMS = [
     components: [
       SF101,
       { name:['مايكروتوبينج Epo-Cem', 'GR-Epo-Cem Microtopping'], code:'GRP223', unit:'KG', packSize:36, price:sar(700), baseRatePerM2:2, per:['1 كجم/م² لكل طبقة بسماكة 1 مم', '1 kg/m² per 1 mm coat'], scales:true },
-      { name:['ألترا سيلر 10 (طبقة حماية نهائية)', 'Ultra Sealer 10 (protective top coat)'], code:'GRP090', unit:'L', packSize:18, price:sar(330), baseRatePerM2:0.15, range:[0.1, 0.15], per:['100 – 150 جم/م² بسماكة 80 ميكرون', '100 – 150 g/m² at 80 microns'], scales:false }
+      { name:['ألترا سيلر 10 (طبقة حماية نهائية)', 'Ultra Sealer 10 (protective top coat)'], code:'GRP090', unit:'L', packSize:18, price:sar(330), baseRatePerM2:0.17, per:['6.5 م² لكل كجم بسماكة 50 ميكرون', '6.5 m² per kg at 50 microns'], scales:false }
     ]
   },
   {
@@ -835,7 +832,7 @@ const SYSTEMS = [
     stdColor: null, putty: false,
     components: [
       SF101,
-      { name:['ريزن ستون كاربت (رابط الحصى)', 'GR Stone Carpet Bond (stone binder)'], code:'GRP062', unit:'KG', packSize:18, price:sar(1350), baseRatePerM2:1.26, per:['1.26 كجم/م² لكل 1 سم', '1.26 kg/m² per 1 cm'], scales:true },
+      { name:['ريزن ستون كاربت (رابط الحصى)', 'GR Stone Carpet Bond (stone binder)'], code:'GRP062', unit:'KG', packSize:18, price:sar(1350), baseRatePerM2:1.44, per:['8% من وزن الحصى: 1.44 كجم/م² لكل 1 سم', '8% of the stone weight: 1.44 kg/m² per 1 cm'], scales:true },
       { name:['بولي يوريثان PT50 شفاف (طبقة الحماية النهائية)', 'PU Top Coat Clear PT50 (protective top coat)'], code:'GRP067', unit:'KG', packSize:18, price:sar(1200), baseRatePerM2:0.4, range:[0.2, 0.4], per:['200 – 400 جم/م² لكل طبقة', '200 – 400 g/m² per coat'], scales:false }
     ],
     notes: [
@@ -849,11 +846,11 @@ const SYSTEMS = [
     name: ['إيبوكسي تيرازو (داخلي)', 'Epoxy Terrazzo (Interior)'],
     desc: ['نظام أرضيات تيرازو إيبوكسي ملون: طبقة أساس + طبقة تيرازو. الكمية تُحسب حسب سماكة طبقة التيرازو.',
            'Coloured epoxy terrazzo floor system: primer coat + terrazzo layer. Quantity is based on the terrazzo layer thickness.'],
-    adjustable: { label:['سماكة طبقة التيرازو (مم)', 'Terrazzo layer thickness (mm)'], min:5, max:20, default:10, step:1, unit:MM },
+    adjustable: { label:['سماكة طبقة التيرازو (مم)', 'Terrazzo layer thickness (mm)'], min:20, max:30, default:20, step:1, unit:MM },
     stdColor: null, putty: false,
     components: [
       SF101,
-      { name:['إيبوكسي تيرازو TZ 150 ملون', 'GR Epoxy Terrazzo Colored TZ 150'], code:'GRP115', unit:'KG', packSize:18, price:sar(1400), baseRatePerM2:3.75, scales:true }
+      { name:['إيبوكسي تيرازو TZ 150 ملون', 'GR Epoxy Terrazzo Colored TZ 150'], code:'GRP115', unit:'KG', packSize:18, price:sar(1400), baseRatePerM2:7.5, per:['3.75 كجم/م² لكل 1 سم', '3.75 kg/m² per 1 cm'], scales:true }
     ],
     notes: [
       ['يلزم توفير حصى (مقاس 4-6 مم) بمعدل 11 كجم لكل م² لتنفيذ طبقة بسمك 1 سم (بالمتوسط).',
@@ -898,7 +895,7 @@ const SYSTEMS = [
     adjustable: null,
     stdColor: null, putty: false,
     components: [
-      { name:['ستيكي روك SR-50', 'Sticky Rock SR-50'], code:'GRP202', unit:'L', packSize:5, price:sar(200), baseRatePerM2:0.4, range:[0.3, 0.4], scales:false }
+      { name:['ستيكي روك SR-50', 'Sticky Rock SR-50'], code:'GRP202', unit:'L', packSize:5, price:sar(200), baseRatePerM2:0.2, per:['العبوة 5 لتر تغطي حوالي 24.5 م²', 'a 5 L pack covers about 24.5 m²'], scales:false }
     ],
     notes: [
       ['قد تختلف الكميات المستخدمة طبقاً لطبيعة الكسر المستخدم وحجمه وسمك طبقة الكسر.',
@@ -908,12 +905,12 @@ const SYSTEMS = [
   {
     id: 'epocemterrazzo',
     name: ['تيرازو إيبو سيم (داخلي / خارجي)', 'GR-Epo-Cem Terrazzo (Interior / Exterior)'],
-    desc: ['نظام تيرازو إسمنتي معدّل بالإيبوكسي: طبقة أساس SF 101 + خلطة تيرازو إيبو سيم مع البحص + طبقة حماية بولي يوريثان شفافة بعد الجلخ والتلميع. الكمية تُحسب حسب سماكة الطبقة.',
-           'Epoxy-modified cement terrazzo: SF 101 primer + Epo-Cem terrazzo mix with gravel + clear PU protective coat after grinding and polishing. Quantity is based on the layer thickness.'],
+    desc: ['نظام تيرازو إسمنتي معدّل بالإيبوكسي: طبقة أساس MT 104 + خلطة تيرازو إيبو سيم مع البحص + طبقة حماية بولي يوريثان شفافة بعد الجلخ والتلميع. الكمية تُحسب حسب سماكة الطبقة.',
+           'Epoxy-modified cement terrazzo: MT 104 primer + Epo-Cem terrazzo mix with gravel + clear PU protective coat after grinding and polishing. Quantity is based on the layer thickness.'],
     adjustable: { label:['سماكة طبقة التيرازو (مم)', 'Terrazzo layer thickness (mm)'], min:10, max:20, default:20, step:1, unit:MM },
     stdColor: null, putty: true,
     components: [
-      SF101,
+      MT104,
       { name:['ريزن إيبو سيم تيرازو (A+B)', 'GR-Epo-Cem Terrazzo resin (A+B)'], code:'GRP168', unit:'KG', packSize:15, price:sar(800), baseRatePerM2:5, scales:true },
       { name:['فيلر إيبو سيم تيرازو (C)', 'GR-Epo-Cem Terrazzo filler (C)'], code:'GRP209', unit:'KG', packSize:25, price:sar(50), baseRatePerM2:15, scales:true },
       { name:['بولي يوريثان PT50 شفاف (طبقة الحماية النهائية)', 'PU Top Coat Clear PT50 (protective top coat)'], code:'GRP067', unit:'KG', packSize:18, price:sar(1200), baseRatePerM2:0.4, scales:false }
@@ -958,7 +955,7 @@ const SYSTEMS = [
     name: ['أساس إيبوكسي فوسفات الزنك ZNP 130 (حماية الحديد)', 'Zinc Phosphate Epoxy Primer ZNP 130 (steel protection)'],
     desc: ['أساس إيبوكسي مضاد للتآكل لحماية الأسطح الحديدية قبل الدهان النهائي.', 'Anti-corrosion epoxy primer for steel surfaces before the top coat.'],
     adjustable: { label:['عدد الطبقات', 'Number of coats'], min:1, max:3, default:1, step:1, unit:COATS }, stdColor: null, putty: false,
-    components: [{ name:['أساس إيبوكسي فوسفات الزنك ZNP 130', 'Zinc Phosphate Epoxy Primer ZNP 130'], code:'GRP132', unit:'KG', packSize:21, price:sar(375), baseRatePerM2:0.167, range:[0.125, 0.167], per:['1 كجم يغطي 6 – 8 م² لكل طبقة', '1 kg covers 6 – 8 m² per coat'], scales:true }]
+    components: [{ name:['أساس إيبوكسي فوسفات الزنك ZNP 130', 'Zinc Phosphate Epoxy Primer ZNP 130'], code:'GRP132', unit:'KG', packSize:21, price:sar(375), baseRatePerM2:0.225, per:['225 جم/م² لكل طبقة بسماكة 75 ميكرون', '225 g/m² per 75 micron coat'], scales:true }]
   },
   {
     id: 'roadmarking', single: true,
@@ -1000,14 +997,14 @@ const SYSTEMS = [
     name: ['طارد مياه للأحجار Silotekt S (خارجي)', 'Silotekt S water repellent (exterior)'],
     desc: ['طارد مياه شفاف للأحجار والأسطح الخارجية، لا يغيّر شكل السطح.', 'Clear water repellent for stone and exterior surfaces; does not change their look.'],
     adjustable: { label:['عدد الطبقات', 'Number of coats'], min:1, max:3, default:1, step:1, unit:COATS }, stdColor: null, putty: false,
-    components: [{ name:['سيلوتيكت Silotekt S', 'Silotekt S'], code:'GRP092', unit:'L', packSize:15, price:sar(550), baseRatePerM2:0.15, range:[0.1, 0.15], per:['100 – 150 جم/م² بسماكة 50 – 80 ميكرون', '100 – 150 g/m² at 50 – 80 microns'], scales:true }]
+    components: [{ name:['سيلوتيكت Silotekt S', 'Silotekt S'], code:'GRP092', unit:'L', packSize:15, price:sar(550), baseRatePerM2:0.125, range:[0.1, 0.125], per:['كل لتر يغطي 8 – 10 م² لكل طبقة', '1 litre covers 8 – 10 m² per coat'], scales:true }]
   },
   {
     id: 'ultrasealer', single: true,
     name: ['ألترا سيلر 10 (طبقة حماية شفافة)', 'Ultra Sealer 10 (clear protective coat)'],
     desc: ['طلاء أكريليكي شفاف لحماية الأسطح الإسمنتية والديكورية.', 'Clear acrylic coat protecting cementitious and decorative surfaces.'],
     adjustable: { label:['عدد الطبقات', 'Number of coats'], min:1, max:3, default:1, step:1, unit:COATS }, stdColor: null, putty: false,
-    components: [{ name:['ألترا سيلر 10', 'Ultra Sealer 10'], code:'GRP090', unit:'L', packSize:18, price:sar(330), baseRatePerM2:0.15, range:[0.1, 0.15], per:['100 – 150 جم/م² بسماكة 80 ميكرون', '100 – 150 g/m² at 80 microns'], scales:true }]
+    components: [{ name:['ألترا سيلر 10', 'Ultra Sealer 10'], code:'GRP090', unit:'L', packSize:18, price:sar(330), baseRatePerM2:0.17, per:['6.5 م² لكل كجم بسماكة 50 ميكرون', '6.5 m² per kg at 50 microns'], scales:true }]
   },
   {
     id: 'pustain', single: true,
@@ -1021,7 +1018,7 @@ const SYSTEMS = [
     name: ['ورنيش بولي يوريثان للأخشاب PU Lacquer', 'PU Lacquer (wood)'],
     desc: ['ورنيش بولي يوريثان شفاف لحماية الأخشاب.', 'Clear polyurethane lacquer protecting wood.'],
     adjustable: { label:['عدد الطبقات', 'Number of coats'], min:1, max:3, default:1, step:1, unit:COATS }, stdColor: null, putty: false,
-    components: [{ name:['ورنيش بولي يوريثان PU Lacquer', 'PU Lacquer'], unit:'KG', packSize:null, price:null, baseRatePerM2:0.15, range:[0.1, 0.15], per:['لطبقة سمكها 80 ميكرون', 'for an 80 micron layer'], scales:true }]
+    components: [{ name:['ورنيش بولي يوريثان PU Lacquer', 'PU Lacquer'], unit:'L', packSize:null, price:null, baseRatePerM2:0.167, range:[0.125, 0.167], per:['كل لتر يغطي 6 – 8 م² لكل طبقة', '1 litre covers 6 – 8 m² per coat'], scales:true }]
   }
 ];
 
