@@ -641,7 +641,7 @@ const UI = {
 };
 
 // ---------- DATA ----------
-// Consumption rates: the product data sheets (TDS, 2026-12), top of the range; what a TDS does not give comes from the Graffiti consumption sheet. Prices: Graffiti Resin price list ("سعر العميل", SAR per pack,
+// Consumption rates: the product data sheets (TDS, 2026-12), top of the range; what a TDS does not give comes from the Graffiti consumption sheet. Exception: SF 125 at 1 kg/m2 per mm (sales manager, 2027-01-02; its TDS says 1.5). Prices: Graffiti Resin price list ("سعر العميل", SAR per pack,
 // excl. VAT), checked 2026-10-18 against the Projects KB article "قاعدة بيانات أسعار العبوات الرسمية" (Aug list). sar(x) stores them in USD because the page keeps USD internally.
 const sar = v => v / 3.75;
 // Text fields are [Arabic, English].
@@ -755,7 +755,7 @@ const SYSTEMS = [
     components: [
       SF101,
       { name:['إيبوكسي سيلف ليفل 90 SL', 'Epoxy Self Leveling SL 90'], code:'GRP085', unit:'KG', packSize:18, price:sar(470), baseRatePerM2:1.5, range:[1.3, 1.5], per:['بسماكة 1 مم', 'at 1 mm'], note:['يمكن إضافة GR-Filler إلى السيلف ليفل SL 90 عند الحاجة لزيادة السماكة.', 'GR-Filler can be added to SL 90 when needed to build up thickness.'], scales:false },
-      { name:['ريزن أرضيات SF 125', 'GR Resin Floor - SF125'], code:'GRP160', unit:'KG', packSize:15, price:sar(1125), baseRatePerM2:3, per:['بسماكة 2 مم، 1.5 كجم/م² لكل 1 مم', 'at 2 mm, 1.5 kg/m² per 1 mm'], scales:false },
+      { name:['ريزن أرضيات SF 125', 'GR Resin Floor - SF125'], code:'GRP160', unit:'KG', packSize:15, price:sar(1125), baseRatePerM2:2, per:['بسماكة 2 مم، 1 كجم/م² لكل 1 مم', 'at 2 mm, 1 kg/m² per 1 mm'], scales:false },
       { name:['ألوان مشاريع', 'Project Colours (pigment)'], unit:'KG', packSize:1, price:sar(200), baseRatePerM2:0.08, scales:false }
     ]
   },
